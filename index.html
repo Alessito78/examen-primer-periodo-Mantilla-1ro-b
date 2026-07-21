@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BERSERK | El Espadachín Negro & The Heavy Metal Eclipse</title>
+    <!-- Fuentes góticas y metálicas de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Creepster&family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================================
+           ESTILOS GENERALES Y VARIABLES (DARK FANTASY & METAL)
+           ========================================================= */
+        :root {
+            --bg-main: #050505;
+            --bg-card: #0f0a0a;
+            --blood-red: #8b0000;
+            --bright-red: #ff0000;
+            --crimson: #4a0000;
+            --text-silver: #dcdcdc;
+            --text-dark: #888888;
+            --border-glow: 0 0 15px rgba(255, 0, 0, 0.4);
+            --font-title: 'Cinzel Decorative', serif;
+            --font-accent: 'Creepster', cursive;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-silver);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(139, 0, 0, 0.15), transparent 70%),
+                linear-gradient(to bottom, rgba(0,0,0,0.8), #050505);
+        }
+
+        /* =========================================================
+           ENCABEZADO Y NAVEGACIÓN
+           ========================================================= */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(5, 5, 5, 0.95);
+            border-bottom: 2px solid var(--blood-red);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            color: var(--bright-red);
+            text-shadow: 0 0 10px var(--blood-red);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-silver);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--bright-red);
+            text-shadow: 0 0 8px var(--bright-red);
+        }
+
+        /* =========================================================
+           SECCIÓN HERO
+           ========================================================= */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(5, 5, 5, 1)), 
+                        url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920') center/cover no-repeat;
+        }
+
+        .brand-symbol {
+            font-size: 4rem;
+            color: var(--bright-red);
+            text-shadow: 0 0 25px var(--bright-red);
+            animation: pulse 2s infinite alternate;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            color: #ffffff;
+            text-shadow: 3px 3px 0px var(--crimson), 0 0 20px var(--blood-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            max-width: 600px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            padding: 0.8rem 2.5rem;
+            background: var(--blood-red);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: 1px solid var(--bright-red);
+            box-shadow: var(--border-glow);
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            background: var(--bright-red);
+            color: #000;
+            box-shadow: 0 0 25px var(--bright-red);
+            transform: scale(1.05);
+        }
+
+        /* =========================================================
+           SECCIONES DE CONTENIDO
+           ========================================================= */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            color: var(--bright-red);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--blood-red);
+            margin: 0.5rem auto 0;
+            box-shadow: 0 0 10px var(--bright-red);
+        }
+
+        /* GRID Y TARJETAS */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(139, 0, 0, 0.3);
+            padding: 2rem;
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--bright-red);
+            box-shadow: var(--border-glow);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-family: var(--font-title);
+            color: #fff;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--crimson);
+            padding-bottom: 0.5rem;
+        }
+
+        /* BANDA SONORA / SOUNDTRACK SECTION */
+        .music-quote {
+            font-style: italic;
+            color: var(--bright-red);
+            margin-top: 1rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .band-tag {
+            display: inline-block;
+            background: var(--crimson);
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* GALERÍA VISUAL */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border: 1px solid var(--crimson);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%) contrast(120%);
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%) contrast(140%);
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            color: var(--bright-red);
+            padding: 0.5rem;
+            text-align: center;
+            font-family: var(--font-title);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--blood-red);
+        }
+
+        /* =========================================================
+           PIE DE PÁGINA (FOOTER)
+           ========================================================= */
+        footer {
+            background: #000;
+            border-top: 2px solid var(--blood-red);
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--text-silver);
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--bright-red);
+        }
+
+        /* ANIMACIONES */
+        @keyframes pulse {
+            from { opacity: 0.6; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; } /* Simplificado para móviles */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <nav>
+            <a href="#" class="logo">BERSERK</a>
+            <ul class="nav-links">
+                <li><a href="#leyenda">La Leyenda</a></li>
+                <li><a href="#personajes">El Caos</a></li>
+                <li><a href="#soundtrack">Heavy Metal</a></li>
+                <li><a href="#galeria">Sombras</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="brand-symbol">ᛏ</div> <!-- Símbolo de la Marca del Sacrificio -->
+        <h1>EL ECLIPSE PERPETUO</h1>
+        <p>Tributo a la obra maestra del Dark Fantasy de Kentaro Miura</p>
+        <a href="#leyenda" class="btn-cta">Entrar al Abismo</a>
+    </section>
+
+    <!-- SECCIÓN 1: LA LEYENDA (KENTARO MIURA) -->
+    <section id="leyenda">
+        <h2 class="section-title">El Mito de Kentaro Miura</h2>
+        <div class="card" style="max-width: 900px; margin: 0 auto;">
+            <p>
+                Escrito e ilustrado por el legendario <strong>Kentaro Miura</strong>, <em>Berserk</em> es el pilar indiscutible del manga Dark Fantasy. En un mundo cruel, brutal y dominado por la Mano de Dios, la historia sigue a <strong>Guts</strong>, un guerrero marcado por el destino que desafía a seres demoníacos y a su propia humanidad armado con una espada gigantesca: la <em>Dragon Slayer</em>.
+            </p>
+            <blockquote style="margin-top: 1.5rem; border-left: 3px solid var(--bright-red); padding-left: 1rem; color: var(--text-dark); font-style: italic;">
+                "En este mundo, ¿el destino de los hombres está gobernado por alguna entidad o ley trascendental? Al menos es cierto que el hombre no tiene control, ni siquiera sobre su propia voluntad."
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: PERSONAJES / EL CAOS -->
+    <section id="personajes">
+        <h2 class="section-title">Figuras del Abismo</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Guts — El Espadachín Negro</h3>
+                <p>Movido por la furia, la traición y la supervivencia. Guts encarna la lucha humana pura contra entidades superiores a las que se niega a rendirse.</p>
+            </div>
+            <div class="card">
+                <h3>Griffith — El Halcón Blanco</h3>
+                <p>Líder carismático cuyo deseo insaciable de conseguir su propio reino lo llevó a sacrificar lo más sagrado en el altar de la Mano de Dios.</p>
+            </div>
+            <div class="card">
+                <h3>La Mano de Dios</h3>
+                <p>Cinco seres astrales que ejecutan la voluntad del Abismo, transformando los deseos humanos más oscuros en pesadillas de carne y sangre.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: AMBIENTACIÓN HEAVY METAL & NU-METAL -->
+    <section id="soundtrack">
+        <h2 class="section-title">Banda Sonora de la Furia</h2>
+        <p style="text-align: center; margin-bottom: 2rem; color: var(--text-dark);">
+            La crudeza visual de Berserk resuena perfectamente con la agresión, distorsión y angustia del Heavy Metal y Nu-Metal de finales de los 90 y 2000.
+        </p>
+
+        <div class="grid-container">
+            <div class="card">
+                <span class="band-tag">SLIPKNOT VIBES</span>
+                <h3>"People = Shit" & La Furia del Berserker</h3>
+                <p>La armadura Berserker consume la mente de Guts sumergiéndolo en una ira descontrolada. El ritmo implacable y los gritos víscerales de Slipknot capturan la sangrienta masacre en el campo de batalla.</p>
+                <span class="music-quote">"Spit it Out... Wait and Bleed"</span>
+            </div>
+
+            <div class="card">
+                <span class="band-tag">DEFTONES VIBES</span>
+                <h3>"Change" & La Metamorfosis de Griffith</h3>
+                <p>La atmósfera oscura, etérea y perturbadora de Deftones refleja la transformación de Griffith durante el Eclipse: la belleza trágica envuelta en horror trascendental.</p>
+                <span class="music-quote">"I watched a change in you... It's like you never had a key"</span>
+            </div>
+
+            <div class="card">
+                <span class="band-tag">LIMP BIZKIT VIBES</span>
+                <h3>"Break Stuff" & La Venganza</h3>
+                <p>Cuando la paciencia se agota y solo queda la destrucción total contra los Apóstoles. La energía agresiva y desenfrenada ideal para el choque de la Dragon Slayer.</p>
+                <span class="music-quote">"It's just one of those days where you don't wanna wake up"</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: GALERÍA DE SOMBRAS -->
+    <section id="galeria">
+        <h2 class="section-title">Galería de las Sombras</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?q=80&w=600" alt="Espada Oscura">
+                <div class="gallery-caption">Dragon Slayer</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?q=80&w=600" alt="Eclipse Rojo">
+                <div class="gallery-caption">El Eclipse</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=600" alt="Noche de Oscuridad">
+                <div class="gallery-caption">La Marca del Sacrificio</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>Tributo Fan-Made a Berserk &copy; Kentaro Miura / Hakusensha.</p>
+        <div class="footer-links">
+            <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> | 
+            <a href="https://en.wikipedia.org/wiki/Berserk_(manga)" target="_blank" rel="noopener">Wiki Berserk</a>
+        </div>
+    </footer>
+
+</body>
+</html>
